@@ -1,0 +1,427 @@
+<Window x:Class="FitnessTrackerApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Fitness Tracker — Администратор"
+        Height="850" Width="1350"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="SingleBorderWindow"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <Style x:Key="LabelText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="5,8,5,4"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="DatePicker">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#FFFFF9F5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="54"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Хедер с бейджем ADMIN и кнопкой выхода -->
+        <Border Grid.Row="0" Background="#FFE8956B">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center"
+                            Margin="16,0,0,0">
+                    <TextBlock Text="Fitness Tracker"
+                               VerticalAlignment="Center"
+                               Foreground="White"
+                               FontSize="16"
+                               FontWeight="Bold"/>
+                    <Border Background="#40000000"
+                            CornerRadius="8"
+                            Padding="8,2"
+                            Margin="10,0,0,0"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="ADMIN"
+                                   Foreground="White"
+                                   FontSize="11"
+                                   FontWeight="Bold"/>
+                    </Border>
+                </StackPanel>
+
+                <Button Grid.Column="1"
+                        Content="Выйти"
+                        Margin="0,0,14,0"
+                        Width="80"
+                        Height="30"
+                        Background="#40FFFFFF"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        FontSize="13"
+                        Click="Logout_Click"/>
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="1" Margin="15">
+
+            <!-- ======== ПОЛЬЗОВАТЕЛИ ======== -->
+            <TabItem Header="Пользователи">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="White" Padding="25" Margin="0,0,10,0"
+                            BorderBrush="#FFE0D4CB" BorderThickness="1" CornerRadius="10">
+                        <StackPanel>
+                            <TextBlock Text="Пользователи" FontSize="18" FontWeight="Bold"
+                                       Foreground="#FFE8956B" Margin="0,0,0,15"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="ФИО" Style="{StaticResource LabelText}"/>
+                                    <TextBox Text="{Binding SelectedUser.FullName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                             PreviewTextInput="LettersOnly"/>
+                                    <TextBlock Text="Дата рождения" Style="{StaticResource LabelText}"/>
+                                    <DatePicker SelectedDate="{Binding SelectedUser.BirthDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Вес (кг)" Style="{StaticResource LabelText}"/>
+                                    <TextBox Text="{Binding SelectedUser.WeightKg, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                             PreviewTextInput="NumberOnly"/>
+                                    <TextBlock Text="Рост (см)" Style="{StaticResource LabelText}"/>
+                                    <TextBox Text="{Binding SelectedUser.HeightCm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                             PreviewTextInput="NumberOnly"/>
+                                    <TextBlock Text="ИМТ" Style="{StaticResource LabelText}"/>
+                                    <TextBox Text="{Binding UserBMI, Mode=OneWay}" IsReadOnly="True"/>
+                                </StackPanel>
+                            </Grid>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+                                <Button Content="Добавить" Width="120" Height="38" Margin="5"
+                                        Background="#FFE8956B" Foreground="White"
+                                        Command="{Binding AddUserCommand}"/>
+                                <Button Content="Обновить" Width="120" Height="38" Margin="5"
+                                        Background="#FFE8956B" Foreground="White"
+                                        Command="{Binding UpdateUserCommand}"/>
+                                <Button Content="Удалить" Width="120" Height="38" Margin="5"
+                                        Background="#FFFF6B6B" Foreground="White"
+                                        Command="{Binding DeleteUserCommand}"/>
+                                <Button Content="Очистить" Width="120" Height="38" Margin="5"
+                                        Background="LightGray" Foreground="#FFE8956B"
+                                        Command="{Binding ClearUserFormCommand}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Background="#FFFDF4EE" BorderBrush="#FFE8956B"
+                            BorderThickness="1" CornerRadius="10" Padding="20">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="FITNESS" FontSize="22" FontWeight="Bold"
+                                       Foreground="#FFE8956B" HorizontalAlignment="Center"/>
+                            <Separator Margin="10"/>
+                            <TextBlock Text="«Сила не приходит от побед. Твоя борьба развивает твою силу.»"
+                                       FontSize="16" TextAlignment="Center" TextWrapping="Wrap" Margin="0,10"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- ======== ТРЕНИРОВКИ ======== -->
+            <TabItem Header="Тренировки">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="White" Padding="25" Margin="0,0,10,0"
+                            BorderBrush="#FFE0D4CB" BorderThickness="1" CornerRadius="10">
+                        <StackPanel>
+                            <TextBlock Text="Тренировка" FontSize="18" FontWeight="Bold"
+                                       Foreground="#FFE8956B" Margin="0,0,0,15"/>
+                            <TextBlock Text="Пользователь" FontSize="14" FontWeight="SemiBold" Margin="5,0,5,0"/>
+                            <ComboBox ItemsSource="{Binding Users}" DisplayMemberPath="FullName"
+                                      SelectedValuePath="UserId"
+                                      SelectedValue="{Binding SelectedWorkout.UserId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBlock Text="Дата тренировки" FontSize="14" FontWeight="SemiBold" Margin="5,5,5,0"/>
+                            <DatePicker SelectedDate="{Binding SelectedWorkout.WorkoutDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBlock Text="Длительность (мин)" FontSize="14" FontWeight="SemiBold" Margin="5,5,5,0"/>
+                            <TextBox Text="{Binding SelectedWorkout.DurationMinutes, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                     PreviewTextInput="NumberOnly"/>
+                            <TextBlock Text="Калории" FontSize="14" FontWeight="SemiBold" Margin="5,5,5,0"/>
+                            <TextBox Text="{Binding SelectedWorkout.CaloriesBurned, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                     PreviewTextInput="NumberOnly"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+                                <Button Content="Добавить" Width="120" Height="38" Margin="5"
+                                        Background="#FFE8956B" Foreground="White"
+                                        Command="{Binding AddWorkoutCommand}"/>
+                                <Button Content="Обновить" Width="120" Height="38" Margin="5"
+                                        Background="#FFE8956B" Foreground="White"
+                                        Command="{Binding UpdateWorkoutCommand}"/>
+                                <Button Content="Удалить" Width="120" Height="38" Margin="5"
+                                        Background="#FFFF6B6B" Foreground="White"
+                                        Command="{Binding DeleteWorkoutCommand}"/>
+                                <Button Content="Очистить" Width="120" Height="38" Margin="5"
+                                        Background="LightGray" Foreground="#FFE8956B"
+                                        Command="{Binding ClearWorkoutFormCommand}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Background="#FFFDF4EE" BorderBrush="#FFE8956B"
+                            BorderThickness="1" CornerRadius="10" Padding="20">
+                        <Grid>
+                            <TextBlock Text="WORKOUT" FontSize="20" FontWeight="Bold"
+                                       Foreground="#FFE8956B" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="240">
+                                <TextBlock Text="«Тренируйся сегодня — будь сильнее завтра»"
+                                           FontSize="16" TextAlignment="Center" TextWrapping="Wrap" Margin="0,10"/>
+                                <TextBlock Text="- спортивный принцип" FontSize="13" Foreground="Gray" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- ======== УПРАЖНЕНИЯ ======== -->
+            <TabItem Header="Упражнения">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="White" Padding="25" Margin="0,0,10,0"
+                            BorderBrush="#FFE0D4CB" BorderThickness="1" CornerRadius="10">
+                        <StackPanel>
+                            <TextBlock Text="Упражнение" FontSize="18" FontWeight="Bold"
+                                       Foreground="#FFE8956B" Margin="0,0,0,15"/>
+                            <TextBlock Text="Название" FontSize="14" FontWeight="SemiBold"/>
+                            <TextBox Text="{Binding SelectedExercise.ExerciseName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBlock Text="Группа мышц" FontSize="14" FontWeight="SemiBold"/>
+                            <TextBox Text="{Binding SelectedExercise.MuscleGroup, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBlock Text="Повторы" FontSize="14" FontWeight="SemiBold"/>
+                            <TextBox Text="{Binding SelectedExercise.DefaultReps, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                     PreviewTextInput="NumberOnly"/>
+                            <TextBlock Text="Подходы" FontSize="14" FontWeight="SemiBold"/>
+                            <TextBox Text="{Binding SelectedExercise.DefaultSets, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                     PreviewTextInput="NumberOnly"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+                                <Button Content="Добавить" Width="120" Height="38" Margin="5"
+                                        Background="#FFE8956B" Foreground="White"
+                                        Command="{Binding AddExerciseCommand}"/>
+                                <Button Content="Обновить" Width="120" Height="38" Margin="5"
+                                        Background="#FFE8956B" Foreground="White"
+                                        Command="{Binding UpdateExerciseCommand}"/>
+                                <Button Content="Удалить" Width="120" Height="38" Margin="5"
+                                        Background="#FFFF6B6B" Foreground="White"
+                                        Command="{Binding DeleteExerciseCommand}"/>
+                                <Button Content="Очистить" Width="120" Height="38" Margin="5"
+                                        Background="LightGray" Foreground="#FFE8956B"
+                                        Command="{Binding ClearExerciseFormCommand}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Background="#FFFDF4EE" BorderBrush="#FFE8956B"
+                            BorderThickness="1" CornerRadius="10" Padding="20">
+                        <Grid>
+                            <TextBlock Text="FITNESS" FontSize="20" FontWeight="Bold"
+                                       Foreground="#FFE8956B" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="240">
+                                <TextBlock Text="«Дисциплина — это то, что отделяет цели от результата»"
+                                           FontSize="16" TextAlignment="Center" TextWrapping="Wrap" Margin="0,10"/>
+                                <TextBlock Text="- спортивный принцип" FontSize="13" Foreground="Gray" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- ======== СТАТИСТИКА ======== -->
+            <TabItem Header="Статистика">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <WrapPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,20">
+                        <Border Background="White" BorderBrush="#FFE8956B" BorderThickness="2" Margin="10" Padding="15">
+                            <StackPanel>
+                                <TextBlock Text="Пользователей" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{Binding UserCount}" FontSize="26" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="White" BorderBrush="#FFE8956B" BorderThickness="2" Margin="10" Padding="15">
+                            <StackPanel>
+                                <TextBlock Text="Тренировок" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{Binding WorkoutCount}" FontSize="26" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="White" BorderBrush="#FFE8956B" BorderThickness="2" Margin="10" Padding="15">
+                            <StackPanel>
+                                <TextBlock Text="Упражнений" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{Binding ExerciseCount}" FontSize="26" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="White" BorderBrush="#FFE8956B" BorderThickness="2" Margin="10" Padding="15">
+                            <StackPanel>
+                                <TextBlock Text="Калорий" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{Binding TotalCalories}" FontSize="26" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </WrapPanel>
+                    <Border Grid.Row="1" Background="White" BorderBrush="#FFE8956B" BorderThickness="2"
+                            CornerRadius="10" Margin="10" Padding="20">
+                        <StackPanel>
+                            <TextBlock Text="Аналитика тренировок" FontSize="20" FontWeight="Bold"
+                                       Foreground="#FFE8956B" Margin="0,0,0,15"/>
+                            <TextBlock FontSize="16" Margin="0,5"
+                                       Text="{Binding MaxCaloriesWorkout, StringFormat=Самая калорийная тренировка: {0}}"/>
+                            <TextBlock FontSize="16" Margin="0,5"
+                                       Text="{Binding AverageWorkoutDuration, StringFormat=Средняя длительность: {0}}"/>
+                            <TextBlock FontSize="16" Margin="0,5"
+                                       Text="{Binding AverageCalories, StringFormat=Среднее количество калорий: {0}}"/>
+                            <TextBlock FontSize="16" Margin="0,5"
+                                       Text="{Binding MostActiveUser, StringFormat=Самый активный пользователь: {0}}"/>
+                        </StackPanel>
+                    </Border>
+                    <Grid Grid.Row="2">
+                        <TabControl VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                            <TabItem Header="Пользователи">
+                                <DataGrid ItemsSource="{Binding Users}" SelectedItem="{Binding SelectedUser, Mode=TwoWay}"
+                                          AutoGenerateColumns="False" IsReadOnly="True">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="ID" Binding="{Binding UserId}"/>
+                                        <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}"/>
+                                        <DataGridTextColumn Header="Дата рождения" Binding="{Binding BirthDate, StringFormat=dd.MM.yyyy}"/>
+                                        <DataGridTextColumn Header="Вес (кг)" Binding="{Binding WeightKg}"/>
+                                        <DataGridTextColumn Header="Рост (см)" Binding="{Binding HeightCm}"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </TabItem>
+                            <TabItem Header="Тренировки">
+                                <DataGrid ItemsSource="{Binding Workouts}" SelectedItem="{Binding SelectedWorkout, Mode=TwoWay}"
+                                          AutoGenerateColumns="False" IsReadOnly="True">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="ID" Binding="{Binding WorkoutId}"/>
+                                        <DataGridTextColumn Header="Пользователь" Binding="{Binding User.FullName}"/>
+                                        <DataGridTextColumn Header="Дата" Binding="{Binding WorkoutDate, StringFormat=dd.MM.yyyy}"/>
+                                        <DataGridTextColumn Header="Минуты" Binding="{Binding DurationMinutes}"/>
+                                        <DataGridTextColumn Header="Калории" Binding="{Binding CaloriesBurned}"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </TabItem>
+                            <TabItem Header="Упражнения">
+                                <DataGrid ItemsSource="{Binding Exercises}" SelectedItem="{Binding SelectedExercise, Mode=TwoWay}"
+                                          AutoGenerateColumns="False" IsReadOnly="True">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="ID" Binding="{Binding ExerciseId}"/>
+                                        <DataGridTextColumn Header="Название" Binding="{Binding ExerciseName}"/>
+                                        <DataGridTextColumn Header="Группа" Binding="{Binding MuscleGroup}"/>
+                                        <DataGridTextColumn Header="Повторы" Binding="{Binding DefaultReps}"/>
+                                        <DataGridTextColumn Header="Подходы" Binding="{Binding DefaultSets}"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </TabItem>
+                        </TabControl>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- ======== АНАЛИЗ ПОЛЬЗОВАТЕЛЯ ======== -->
+            <TabItem Header="Анализ пользователя">
+                <Grid Margin="15">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox Width="250" Height="35" ItemsSource="{Binding Users}"
+                                  DisplayMemberPath="FullName" SelectedItem="{Binding AnalysisUser}"/>
+                        <Button Content="Сформировать анализ" Width="200" Height="35" Margin="10,0,0,0"
+                                Command="{Binding GenerateAnalysisCommand}"
+                                Background="#FFE8956B" Foreground="White"/>
+                    </StackPanel>
+                    <WrapPanel Grid.Row="1" Margin="0,20,0,20" HorizontalAlignment="Center">
+                        <Border Background="White" BorderBrush="#FFE8956B" BorderThickness="2"
+                                CornerRadius="12" Margin="8" Padding="20">
+                            <StackPanel Width="180">
+                                <TextBlock Text="Тренировок" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{Binding AnalysisWorkoutCount}" FontSize="30" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="White" BorderBrush="#FFE8956B" BorderThickness="2"
+                                CornerRadius="12" Margin="8" Padding="20">
+                            <StackPanel Width="180">
+                                <TextBlock Text="Всего калорий" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{Binding AnalysisTotalCalories}" FontSize="30" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="White" BorderBrush="#FFE8956B" BorderThickness="2"
+                                CornerRadius="12" Margin="8" Padding="20">
+                            <StackPanel Width="180">
+                                <TextBlock Text="Средние калории" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{Binding AnalysisAverageCalories}" FontSize="30" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="White" BorderBrush="#FFE8956B" BorderThickness="2"
+                                CornerRadius="12" Margin="8" Padding="20">
+                            <StackPanel Width="180">
+                                <TextBlock Text="Средняя длительность" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{Binding AnalysisAverageDuration}" FontSize="30" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </WrapPanel>
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Margin="10" CornerRadius="12" Background="White"
+                                BorderBrush="#FFE8956B" BorderThickness="2">
+                            <StackPanel Margin="20">
+                                <TextBlock Text="Индекс массы тела" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{Binding AnalysisBMI}" FontSize="50" FontWeight="Bold"
+                                           Foreground="#FFE8956B" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="1" Margin="10" CornerRadius="12" Background="White"
+                                BorderBrush="#FFE8956B" BorderThickness="2">
+                            <StackPanel Margin="20">
+                                <TextBlock Text="Уровень активности" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{Binding ActivityLevel}" FontSize="40" FontWeight="Bold"
+                                           Foreground="#FFE8956B" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>

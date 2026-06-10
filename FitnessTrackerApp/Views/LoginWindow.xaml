@@ -1,0 +1,191 @@
+<Window x:Class="FitnessTrackerApp.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Fitness Tracker — Вход"
+        Height="680"
+        Width="700"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFF8F3EE">
+
+    <Window.Resources>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="Margin" Value="0,5"/>
+            <Setter Property="BorderBrush" Value="#FFE0D4CB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style TargetType="PasswordBox">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="12,4"/>
+            <Setter Property="Margin" Value="0,5"/>
+            <Setter Property="BorderBrush" Value="#FFE0D4CB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#FF5C4A3A"/>
+            <Setter Property="Margin" Value="0,8,0,2"/>
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Background" Value="#FFE8956B"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="10">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FFD4834F"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FFC07040"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TabHeader" TargetType="TabItem">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="Foreground" Value="#FF9E8877"/>
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+
+        <Border Height="5" VerticalAlignment="Top" Background="#FFE8956B"/>
+
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Margin="0,30,0,0">
+            <TextBlock Text="FITNESS TRACKER"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="#FFE8956B"
+                       HorizontalAlignment="Center"/>
+            <TextBlock Text="Управляй своими тренировками"
+                       FontSize="13"
+                       Foreground="#FF9E8877"
+                       HorizontalAlignment="Center"
+                       Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <Border Width="520"
+                Padding="35,30"
+                Background="White"
+                CornerRadius="16"
+                BorderBrush="#FFE8956B"
+                BorderThickness="1.5"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Margin="0,60,0,0">
+
+            <Border.Effect>
+                <DropShadowEffect Color="#FFE8D0C0"
+                                  ShadowDepth="3"
+                                  BlurRadius="18"
+                                  Opacity="0.35"/>
+            </Border.Effect>
+
+            <TabControl x:Name="MainTabControl"
+                        FontSize="14"
+                        BorderThickness="0"
+                        Background="Transparent">
+
+                <TabItem Header="Вход" Style="{StaticResource TabHeader}">
+                    <StackPanel Margin="0,15,0,0">
+
+                        <TextBlock Text="Добро пожаловать!"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   Foreground="#FFE8956B"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Логин"/>
+                        <TextBox x:Name="LoginBox"
+                                 PreviewTextInput="LoginOnly"
+                                 DataObject.Pasting="LoginPaste"/>
+
+                        <TextBlock Text="Пароль"/>
+                        <PasswordBox x:Name="PasswordBox"/>
+
+                        <Button Content="Войти"
+                                Margin="0,22,0,0"
+                                Style="{StaticResource PrimaryButton}"
+                                Click="Login_Click"/>
+
+                        <TextBlock Text="Нет аккаунта? Перейдите на вкладку «Регистрация»"
+                                   HorizontalAlignment="Center"
+                                   Foreground="#FF9E8877"
+                                   Margin="0,14,0,0"
+                                   FontSize="12"/>
+
+                    </StackPanel>
+                </TabItem>
+
+                <TabItem Header="Регистрация" Style="{StaticResource TabHeader}">
+                    <StackPanel Margin="0,15,0,0">
+
+                        <TextBlock Text="Создание аккаунта"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   Foreground="#FFE8956B"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Логин (только латинские буквы/цифры)"/>
+                        <TextBox x:Name="RegisterLoginBox"
+                                 PreviewTextInput="LoginOnly"
+                                 DataObject.Pasting="LoginPaste"/>
+
+                        <TextBlock Text="Пароль"/>
+                        <PasswordBox x:Name="RegisterPasswordBox"/>
+
+                        <TextBlock Text="ФИО"/>
+                        <TextBox x:Name="RegisterNameBox"
+                                 PreviewTextInput="LettersOnly"/>
+
+                        <Button Content="Зарегистрироваться"
+                                Margin="0,22,0,0"
+                                Style="{StaticResource PrimaryButton}"
+                                Click="Register_Click"/>
+
+                        <TextBlock Text="Уже есть аккаунт? Перейдите на вкладку «Вход»"
+                                   HorizontalAlignment="Center"
+                                   Foreground="#FF9E8877"
+                                   Margin="0,14,0,0"
+                                   FontSize="12"/>
+
+                    </StackPanel>
+                </TabItem>
+
+            </TabControl>
+        </Border>
+
+    </Grid>
+</Window>
