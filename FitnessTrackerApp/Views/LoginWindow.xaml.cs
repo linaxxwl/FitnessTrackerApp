@@ -65,7 +65,7 @@ namespace FitnessTrackerApp.Views
 
             Close();
         }
-
+        
         // РЕГИСТРАЦИЯ 
 
         private void Register_Click(object sender, RoutedEventArgs e)
